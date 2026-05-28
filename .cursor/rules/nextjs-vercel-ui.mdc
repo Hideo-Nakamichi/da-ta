@@ -1,0 +1,24 @@
+---
+description: Next.js, TypeScript, Tailwind, shadcn/ui, Vercel — UI components from shadcn only
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Next.js + Vercel スタック
+
+## 技術
+
+- Next.js / TypeScript
+- Tailwind CSS / shadcn/ui
+- デプロイ: Vercel
+
+## UI
+
+- 新しい部品は **shadcn/ui から追加**（自前でプリミティブ UI を新規実装しない）
+- 未導入なら shadcn 初期化後、`npx shadcn@latest add <component>` で追加
+- 既存 shadcn コンポーネントの拡張・合成は可
+
+## 実装
+
+- `'use client'` は必要最小限
+- 秘密情報をコミットしない

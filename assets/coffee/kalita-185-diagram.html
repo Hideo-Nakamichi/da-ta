@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>コーヒー淹れ方 — カリタ Wave 185</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#C5C6C7',
+        primaryTextColor: '#1A365D',
+        primaryBorderColor: '#1A365D',
+        lineColor: '#1A365D',
+        secondaryColor: '#1A365D',
+        tertiaryColor: '#FFFFFF',
+        noteBkgColor: '#A0AEC0',
+        noteTextColor: '#1A365D',
+        fontFamily: '"Noto Sans JP", "Noto Sans", sans-serif',
+      },
+    });
+  </script>
+  <style>
+    :root {
+      --bg: #C5C6C7;
+      --text: #1A365D;
+      --accent: #DD6B20;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.5rem 3rem;
+      font-family: "Noto Sans JP", "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+    }
+    .summary {
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #3a3a3e;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    th { background: #252528; color: var(--accent); }
+    .diagram {
+      background: #252528;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem 1rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    .mermaid { display: flex; justify-content: center; }
+    footer { font-size: 0.8rem; opacity: 0.75; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>コーヒーの美味しい淹れ方</h1>
+  <p class="summary">カリタ Wave 185・浅煎り・3杯以上 — 粉 <strong>30g</strong> / 湯 <strong>480〜510ml</strong> / <strong>95°C</strong> から始める。</p>
+
+  <table>
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>ドリッパー</td><td>カリタ Wave 185</td></tr>
+    <tr><td>ミル</td><td>コーヒー用・直前挽き（中細挽き寄り）</td></tr>
+    <tr><td>ケトル</td><td>温度設定つき細口 95°C</td></tr>
+    <tr><td>豆</td><td>浅煎り・シングルオリジン</td></tr>
+  </table>
+
+  <div class="diagram">
+    <pre class="mermaid">
+flowchart TD
+  subgraph setup [準備]
+    A[浅煎り豆\n直前に挽く 中細挽き寄り]
+    B[粉 30g / 湯 480〜510ml\nスケールで量る]
+    C[ケトル 95°C\n温度設定で予熱]
+  end
+  subgraph brew [カリタ Wave 185]
+    D[Wave 専用ペーパー\nリンス＆ドリッパー温め]
+    E[蒸らし 30秒\n湯 約60ml]
+    F[1注目 → 2注目 → 3注目\n細く一定の流れ]
+    G[合計 3:00〜3:30\nドリップ完了まで]
+  end
+  subgraph serve [提供]
+    H[3杯に分ける\nマグへ注ぐ]
+  end
+  subgraph tune [調整ループ]
+    I{味のチェック}
+    J[薄い → 挽き細かく\nまたは湯温 +1°C]
+    K[えぐい → 挽き粗く\nまたは湯温 -1°C]
+    L[バランス OK → 完成]
+  end
+  A --> B --> C --> D --> E --> F --> G --> H --> I
+  I -->|薄い| J --> F
+  I -->|えぐい| K --> F
+  I -->|OK| L
+    </pre>
+  </div>
+
+  <table>
+    <tr><th>回</th><th>湯量</th></tr>
+    <tr><td>蒸らし</td><td>約 60ml / 30秒</td></tr>
+    <tr><td>1注目</td><td>約 150ml</td></tr>
+    <tr><td>2注目</td><td>約 150ml</td></tr>
+    <tr><td>3注目</td><td>残り（計 480〜510ml）</td></tr>
+  </table>
+
+  <footer>USERS RULE — トンマナ メイン #C5C6C7 / サブ #1A365D / #DD6B20 · Noto Sans</footer>
+</body>
+</html>

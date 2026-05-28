@@ -1,0 +1,93 @@
+---
+description: ベーシックルール運用・優先順位
+alwaysApply: true
+---
+
+## ベーシックルール運用
+
+### ベーシックルールとは
+
+Cursor **Settings → User Rules** に登録した一式と、`~/.cursor/skills/` に同期した Skill を **ベーシックルール** と呼ぶ。全プロジェクト共通の土台。
+
+| 含む | 登録名の例 |
+|------|------------|
+| 優先順位・変更条件 | ベーシックルール運用（本 Rule） |
+| 出力トンマナ | アウトプット・トンマナ |
+| 図解構造 | 図解の構造 |
+| エージェント | エージェント・Skills |
+| Skills | judge-panel, output-characters, creating-visual-explainers, grill-me 等 |
+
+正本ファイルは `USERS RULE` リポジトリ内の `user-rule-*.md` / `PASTE-*.txt` / `一言プロンプト.md`。
+
+### 変更のルール（必ず守る）
+
+1. **ベーシックルールの正本を変えるとき**  
+   ユーザーが **「ベーシックルールを変更します」** と明示したとき **だけ**、正本（`USERS RULE` 内）と Settings 用 PASTE/deeplink を更新する。  
+   それ以外の会話では、ベーシックルールの文言・色・Skill 定義を **勝手に書き換えない**。
+
+2. **適時変更（フォルダ別）**  
+   各プロジェクトの `.cursor/rules/*.mdc`、そのリポの README、プロジェクト固有の追記は **ベーシックルールを変えずに** 随時変更してよい（Next 詳細、パス、デプロイ先など）。
+
+3. **優先順位**  
+   その場の **ユーザー直近指示** ＞ フォルダ別 Rule ＞ **ベーシックルール** ＞ レガシー User Rules。
+
+4. **一言プロンプト**  
+   `グリル` `ジャッジ` `図解` `トンマナ` 等は `USERS RULE/一言プロンプト.md` を参照。`ジャッジ` で judge-panel のサブエージェント（Task）が動く。
+
+### エージェントへの指示
+
+- ベーシックルール関連のファイル編集提案は、上記 1 の明示があるまで行わない。
+- フォルダ別の `.cursor/rules` 編集は、ユーザーのそのプロジェクトでの依頼に応じて行ってよい。
+
+---
+
+## ルール優先順位（ベーシックルール）
+
+**ベーシックルール** = Settings に登録した本セット（正本: `USERS RULE` リポジトリ）。  
+**正本の変更**はユーザーが **「ベーシックルールを変更します」** と言ったときのみ。フォルダ別 `.cursor/rules` は適時変更可（`ベーシックルール運用` Rule 参照）。
+
+### 原則
+
+1. **ベーシックルール（Tier 1）・Skill を最優先**する。
+2. **既存（レガシー）User Rules** は、ベーシックが **触れていないことだけ** の補完として使う。
+3. **同じテーマでぶつかるときはベーシックルールに従う**（レガシーは無視してよい）。
+
+### ベーシックルール（Tier 1 — 優先）
+
+| 順 | 名前 | 参照 |
+|----|------|------|
+| 0 | ベーシックルール運用 | `user-rule-basic-governance`（変更条件・フォルダ別） |
+| 1 | ルール優先順位 | 本 Rule |
+| 2 | アウトプット・トンマナ | User Rule `user-rule-output-tm` / Project `output-tonmanna.mdc` |
+| 3 | キャラクター（ネオ） | Skill `output-characters` + `assets/characters/characters-registry.md` |
+| 4 | エージェント・Skills | User Rule `user-rule-agent` |
+| 5 | 多角的ジャッジ | Skill `judge-panel`（依頼時・品質ゲート時） |
+| 6 | Next.js / shadcn / Vercel | User Rule `user-rule-nextjs-stack` / Project `nextjs-vercel-ui.mdc`（該当コード時） |
+| 7 | 図解の構造 | User Rule `user-rule-visual-explainer-structure` |
+| 8 | 図解 HTML・デプロイ | Skill `creating-visual-explainers`（構造・色の優先は上記） |
+
+Skills は該当タスクの開始前に **SKILL.md を読む**。`creating-visual-explainers` は **手順・デプロイ** が主。色・フォント・キャラは Tier 1 のトンマナ／ネオが優先。
+
+### レガシールール（Tier 2 — フォールバックのみ）
+
+次のような **既存 User Rules** は、Tier 1 が **明示していない場合だけ** 適用する:
+
+- git コミットの安全手順・amend 条件・HEREDOC
+- PR 作成（`gh`）、push の明示依頼
+- 実環境でのコマンド実行（新エージェント Rule と重複時は Tier 1）
+- その他、Settings に残っている汎用ルール
+
+**Tier 1 で既に書いてあること**（日本語、結論先行、最小差分、コミット確認など）をレガシーから **再度適用しない**。
+
+### 判断フロー
+
+```
+依頼を受ける
+  → Tier 1 のどれが該当するか確認（トンマナは常に、judge は明示時、Next は ts/tsx 時）
+  → 実行
+  → Tier 1 に無い細目（例: git amend の条件）だけ Tier 2 を参照
+```
+
+### ユーザー指示
+
+ユーザーの **直近のメッセージ** は Tier 1 より優先。
