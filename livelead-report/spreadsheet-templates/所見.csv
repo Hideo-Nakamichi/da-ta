@@ -1,0 +1,32 @@
+フィールドID,見出し,本文
+
+summary_oneline,総括_今月のひとこと,
+
+summary_good,総括_良かった点,
+
+summary_issues,総括_課題,
+
+toy_plan_prev,おもちゃ_前月アクション（任意・自動引用可）,
+
+toy_result,おもちゃ_振り返り月の結果,
+
+toy_action,おもちゃ_アクション月のプラン,"例:
+① 施策名
+・具体策1
+・具体策2
+目標: 数値目標"
+
+ehon_plan_prev,絵本_前月アクション（任意・自動引用可）,
+
+ehon_result,絵本_振り返り月の結果,
+
+ehon_action,絵本_アクション月のプラン,
+
+rental_plan_prev,レンタル_前月アクション（任意・自動引用可）,
+
+rental_result,レンタル_振り返り月の結果,
+
+rental_action,レンタル_アクション月のプラン,
+
+priorities_top3,全社_最優先3つ,
+

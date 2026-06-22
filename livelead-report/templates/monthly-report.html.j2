@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{{ ctx.meta.title }} — LiveLead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{{ tm.font.google_url }}" rel="stylesheet">
+  <style>
+    :root {
+      --bg: {{ tm.colors.bg }};
+      --surface: {{ tm.colors.surface }};
+      --text: {{ tm.colors.text }};
+      --muted: {{ tm.colors['text-muted'] }};
+      --border: {{ tm.colors.border }};
+      --accent: {{ tm.colors.accent }};
+      --accent-soft: {{ tm.colors['accent-soft'] }};
+      --table-head: {{ tm.colors['table-head'] }};
+      --negative: {{ tm.colors.negative }};
+      --warn-bg: {{ tm.colors['warn-bg'] }};
+      --warn-border: {{ tm.colors['warn-border'] }};
+      --link: {{ tm.colors.link }};
+      --biz-toy: {{ tm.business.toy.color }};
+      --biz-toy-soft: {{ tm.business.toy.soft }};
+      --biz-ehon: {{ tm.business.ehon.color }};
+      --biz-ehon-soft: {{ tm.business.ehon.soft }};
+      --biz-rental: {{ tm.business.rental.color }};
+      --biz-rental-soft: {{ tm.business.rental.soft }};
+      --radius: {{ tm.layout.radius }};
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: {{ tm.font.family }};
+      background: var(--bg);
+      color: var(--text);
+      line-height: {{ tm.layout['line-height'] }};
+      font-size: 0.875rem;
+      padding-bottom: 1.5rem;
+    }
+    a { color: var(--link); }
+    .hero {
+      background: var(--surface);
+      border-bottom: 2px solid var(--accent);
+      padding: {{ tm.spacing['hero-y'] }} {{ tm.spacing['hero-x'] }};
+    }
+    .hero-inner { max-width: {{ tm.layout['max-width'] }}; margin: 0 auto; }
+    .hero h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.35; }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      max-width: {{ tm.layout['max-width'] }};
+      margin: 0 auto;
+    }
+    nav a {
+      padding: {{ tm.spacing['nav-y'] }} {{ tm.spacing['nav-x'] }};
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .container {
+      max-width: {{ tm.layout['max-width'] }};
+      margin: 0 auto;
+      padding: {{ tm.spacing.container }};
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: {{ tm.spacing.section }};
+      margin-bottom: {{ tm.spacing['section-gap'] }};
+    }
+    section.biz-toy { border-left: 4px solid var(--biz-toy); }
+    section.biz-ehon { border-left: 4px solid var(--biz-ehon); }
+    section.biz-rental { border-left: 4px solid var(--biz-rental); }
+    section.biz-summary { border-left: 4px solid var(--accent); }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.625rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      width: 1.75rem; height: 1.75rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.7rem; flex-shrink: 0;
+    }
+    section.biz-toy .sec-num { background: var(--biz-toy-soft); color: var(--biz-toy); }
+    section.biz-ehon .sec-num { background: var(--biz-ehon-soft); color: var(--biz-ehon); }
+    section.biz-rental .sec-num { background: var(--biz-rental-soft); color: var(--biz-rental); }
+    h2 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .sec-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: {{ tm.spacing['card-gap'] }};
+      margin: 0.5rem 0;
+    }
+    @media (max-width: 640px) { .cards-3 { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.625rem 0.5rem;
+      text-align: center;
+    }
+    .card-toy { background: var(--biz-toy-soft); border-top: 3px solid var(--biz-toy); }
+    .card-ehon { background: var(--biz-ehon-soft); border-top: 3px solid var(--biz-ehon); }
+    .card-rental { background: var(--biz-rental-soft); border-top: 3px solid var(--biz-rental); }
+    .card-label { font-size: 0.65rem; font-weight: 600; color: var(--muted); margin-bottom: 0.15rem; }
+    .card-value { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
+    .card-toy .card-value { color: var(--biz-toy); }
+    .card-ehon .card-value { color: var(--biz-ehon); }
+    .card-rental .card-value { color: var(--biz-rental); }
+    .card-meta { font-size: 0.65rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.4; }
+    .chart-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: {{ tm.spacing['chart-gap'] }};
+      margin: 0.5rem 0;
+      align-items: flex-start;
+    }
+    .chart-cell {
+      flex: 1 1 240px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .chart-cell svg { display: block; max-width: 100%; height: auto; }
+    .fiscal-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .fiscal-chart {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.625rem 0.75rem 0.5rem;
+      background: #FAFAF8;
+    }
+    .fiscal-chart-toy { border-left: 4px solid var(--biz-toy); }
+    .fiscal-chart-ehon { border-left: 4px solid var(--biz-ehon); }
+    .fiscal-chart-rental { border-left: 4px solid var(--biz-rental); }
+    .fiscal-chart svg.fiscal-chart-svg { display: block; width: 100%; height: auto; }
+    .chart-note { font-size: 0.75rem; color: var(--muted); }
+    .lead {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 0.625rem;
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
+    }
+    .narrative {
+      font-size: 0.8125rem;
+      margin: 0.375rem 0;
+      padding: 0.375rem 0.5rem;
+      border-left: 2px solid var(--border);
+    }
+    .narrative h3 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+    .pdca-compact {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0.35rem 0;
+      padding: 0.35rem 0.5rem;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+    .pdca-compact h4 { font-size: 0.65rem; font-weight: 600; margin-bottom: 0.1rem; }
+    .pdca-result {
+      margin: 0.5rem 0;
+      padding: 0.5rem 0.625rem;
+      border-left: 3px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .pdca-result h3 { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .kpi-hints {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .kpi-hints li { list-style: none; padding-left: 0; }
+    .action-box {
+      margin: 0.75rem 0 0;
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+    }
+    section.biz-toy .action-box { border-left: 4px solid var(--biz-toy); background: var(--biz-toy-soft); }
+    section.biz-ehon .action-box { border-left: 4px solid var(--biz-ehon); background: var(--biz-ehon-soft); }
+    section.biz-rental .action-box { border-left: 4px solid var(--biz-rental); background: var(--biz-rental-soft); }
+    .action-box > h3 { font-size: 0.85rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .action-card:first-of-type { margin-top: 0.25rem; }
+    .action-title {
+      font-size: 0.875rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 0.375rem;
+    }
+    .action-body { margin: 0.375rem 0; }
+    .action-body-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.15rem;
+    }
+    .action-body-text {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+    .action-goal-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: 0.375rem;
+      padding-top: 0.375rem;
+      border-top: 1px dashed var(--border);
+    }
+    .action-goal-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .action-goal-val { font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
+    .ads-block {
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      background: var(--bg);
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+    }
+    .ads-block h3 { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+    .ads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; text-align: center; }
+    @media (max-width: 640px) { .ads-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ads-grid .val { font-weight: 800; font-size: 0.85rem; }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.625rem;
+      font-size: 0.8125rem;
+      margin-bottom: 0.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 0.375rem; }
+    th, td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; }
+    th { background: var(--table-head); font-weight: 600; font-size: 0.7rem; white-space: nowrap; }
+    td:first-child { font-weight: 500; }
+    .missing { color: var(--negative); font-weight: 700; }
+    footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--muted);
+      padding: 0.75rem;
+      max-width: {{ tm.layout['max-width'] }};
+      margin: 0 auto;
+    }
+    @media print {
+      nav { display: none; }
+      #edit-toolbar { display: none !important; }
+      body { background: white; font-size: 10pt; }
+      section { break-inside: avoid; margin-bottom: 0.4rem; }
+    }
+    #edit-toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem {{ tm.spacing['hero-x'] }};
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      max-width: {{ tm.layout['max-width'] }};
+      margin: 0 auto;
+    }
+    #edit-toolbar button {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    #edit-toolbar button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    #edit-toolbar .hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      flex: 1;
+      min-width: 12rem;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed var(--accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    .action-raw-edit {
+      display: none;
+      white-space: pre-line;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+    body.edit-mode .action-parsed-view { display: none !important; }
+    body.edit-mode .action-raw-edit { display: block !important; }
+  </style>
+</head>
+<body>
+
+{% macro render_actions(biz, prefix) %}
+  {% if biz.pdca.actions or ctx.meta.edit_enabled %}
+  <div class="action-box action-parsed-view">
+    <h3>{{ ctx.meta.action_label }}のアクション</h3>
+    {% for a in biz.pdca.actions %}
+    <div class="action-card">
+      <div class="action-title">{% if loop.index == 1 %}①{% elif loop.index == 2 %}②{% else %}③{% endif %} {{ a.title }}</div>
+      {% if a.detail %}
+      <div class="action-body">
+        <div class="action-body-label">具体的にやること</div>
+        <p class="action-body-text">{{ a.detail }}</p>
+      </div>
+      {% endif %}
+      {% if a.goal %}
+      <div class="action-goal-row">
+        <span class="action-goal-label">目標</span>
+        <span class="action-goal-val">{{ a.goal }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="action-raw-edit" data-narrative-id="{{ prefix }}_action" contenteditable="false">{{ biz.pdca.action_raw }}</div>
+  {% endif %}
+{% endmacro %}
+
+{% macro render_kpi_hints(biz) %}
+  {% if biz.pdca.kpi_hints %}
+  <ul class="kpi-hints">
+    {% for h in biz.pdca.kpi_hints %}
+    <li>参考 {{ h.label }}: {{ fmt_num(h.actual, h.unit) }}{% if h.budget is not none %} / 予算 {{ fmt_num(h.budget, h.unit) }}{% endif %}{% if h.achievement_rate is not none %}（{{ fmt_pct(h.achievement_rate) }}）{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+{% endmacro %}
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>{{ ctx.meta.title }}</h1>
+  </div>
+</header>
+
+{% if ctx.meta.edit_enabled %}
+<div id="edit-toolbar">
+  <button type="button" id="btn-toggle-edit">編集モード</button>
+  <button type="button" id="btn-save-json" class="primary" hidden>確定JSONを保存</button>
+  <span class="hint">編集後「確定JSONを保存」→ LiveLead-Report で 5-save.bat</span>
+</div>
+{% endif %}
+
+<nav>
+  <a href="#summary">01 総括</a>
+  <a href="#toy">02 おもちゃ</a>
+  <a href="#ehon">03 絵本</a>
+  <a href="#rental">04 レンタル</a>
+</nav>
+
+<div class="container">
+
+  {% if not ctx.validation.ok %}
+  <div class="warn">
+    {% if ctx.validation.missing_required %}
+    <strong>数値未入力:</strong> {{ ctx.validation.missing_required | join(', ') }}<br>
+    {% endif %}
+    {% if ctx.validation.missing_actions %}
+    <strong>アクション未入力:</strong> {{ ctx.validation.missing_actions | join(', ') }}
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <section id="summary" class="biz-summary">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>総括</h2>
+        <p class="sec-sub">{{ ctx.meta.review_label }}振り返り · 通期会員数推移（3事業）</p>
+      </div>
+    </div>
+
+    {% if ctx.summary.oneline or ctx.meta.edit_enabled %}
+    <p class="lead" data-narrative-id="summary_oneline" contenteditable="false">{{ ctx.summary.oneline }}</p>
+    {% endif %}
+
+    <div class="fiscal-row">
+      <div class="fiscal-chart fiscal-chart-toy">{{ charts.fiscal_toy | safe }}</div>
+      <div class="fiscal-chart fiscal-chart-ehon">{{ charts.fiscal_ehon | safe }}</div>
+      <div class="fiscal-chart fiscal-chart-rental">{{ charts.fiscal_rental | safe }}</div>
+    </div>
+
+    <div class="cards-3">
+      <div class="card card-toy">
+        <div class="card-label">おもちゃ 会員（{{ ctx.meta.review_label }}末）</div>
+        <div class="card-value">{{ fmt_num(ctx.toy.card.active.actual, '人') }}</div>
+        <div class="card-meta">予算 {{ fmt_num(ctx.toy.card.active.budget, '人') }} · 期末目標 {{ fmt_num(ctx.toy.card.active.annual_target, '人') }}</div>
+      </div>
+      <div class="card card-ehon">
+        <div class="card-label">絵本 会員（{{ ctx.meta.review_label }}末）</div>
+        <div class="card-value">{{ fmt_num(ctx.ehon.card.active.actual, '人') }}</div>
+        <div class="card-meta">予算 {{ fmt_num(ctx.ehon.card.active.budget, '人') }} · 期末目標 {{ fmt_num(ctx.ehon.card.active.annual_target, '人') }}</div>
+      </div>
+      <div class="card card-rental">
+        <div class="card-label">レンタル 利用者（{{ ctx.meta.review_label }}末）</div>
+        <div class="card-value">{{ fmt_num(ctx.rental.card.active.actual, '人') }}</div>
+        <div class="card-meta">予算 {{ fmt_num(ctx.rental.card.active.budget, '人') }} · 期末目標 {{ fmt_num(ctx.rental.card.active.annual_target, '人') }}</div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-cell">{{ charts.toy_progress | safe }}</div>
+      <div class="chart-cell">{{ charts.ehon_progress | safe }}</div>
+      <div class="chart-cell">{{ charts.rental_progress | safe }}</div>
+    </div>
+
+    {% if ctx.summary.good or ctx.meta.edit_enabled %}
+    <div class="narrative"><h3>良かった点（横断）</h3><p data-narrative-id="summary_good" contenteditable="false">{{ ctx.summary.good }}</p></div>
+    {% endif %}
+    {% if ctx.summary.issues or ctx.meta.edit_enabled %}
+    <div class="narrative"><h3>課題（横断）</h3><p data-narrative-id="summary_issues" contenteditable="false">{{ ctx.summary.issues }}</p></div>
+    {% endif %}
+    {% if ctx.summary.priorities or ctx.meta.edit_enabled %}
+    <div class="narrative"><h3>全社 最優先3つ{% if ctx.summary.priorities_suggested %}（候補）{% endif %}</h3><p style="white-space: pre-line" data-narrative-id="priorities_top3" contenteditable="false">{{ ctx.summary.priorities }}</p></div>
+    {% endif %}
+  </section>
+
+  <section id="toy" class="biz-toy">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>{{ ctx.toy.card.label }}</h2>
+        <p class="sec-sub"><a href="https://livelead-rental.com/subsc-toy-top">LP</a> · {{ ctx.meta.review_label }}実績</p>
+      </div>
+    </div>
+    <div class="chart-row"><div class="chart-cell">{{ charts.toy_budget_actual | safe }}</div></div>
+    <table>
+      <thead><tr><th>指標（{{ ctx.meta.review_label }}）</th><th>予算</th><th>実績</th><th>前月比</th></tr></thead>
+      <tbody>
+        {% for mid, m in ctx.toy.metrics.items() %}
+        <tr>
+          <td>{{ m.label }}</td>
+          <td>{{ fmt_num(m.budget, m.unit) }}</td>
+          <td class="{% if m.missing %}missing{% endif %}">{{ fmt_num(m.actual, m.unit) }}</td>
+          <td>{% if m.mom_change is not none %}{{ fmt_pct(m.mom_change) }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if ctx.toy.ads %}
+    <div class="ads-block">
+      <h3>広告・費用対効果（{{ ctx.meta.review_label }}）</h3>
+      <div class="ads-grid">
+        <div><div class="lbl">広告費</div><div class="val">{{ fmt_num(ctx.toy.ads.spend.actual, '円') }}</div></div>
+        <div><div class="lbl">新規</div><div class="val">{{ fmt_num(ctx.toy.ads.new_signups.actual, '件') }}</div></div>
+        <div><div class="lbl">CPA</div><div class="val">{% if ctx.toy.ads.cpa %}{{ fmt_num(ctx.toy.ads.cpa, '円') }}{% else %}—{% endif %}</div></div>
+        <div><div class="lbl">ROAS</div><div class="val">{{ fmt_roas(ctx.toy.ads.roas) }}</div></div>
+      </div>
+    </div>
+    {% endif %}
+    {% if ctx.toy.pdca.show_plan_prev or ctx.meta.edit_enabled %}
+    <div class="pdca-compact"><h4>{{ ctx.meta.review_label }}に実施予定だったアクション</h4><p style="white-space: pre-line" data-narrative-id="toy_plan_prev" contenteditable="false">{{ ctx.toy.pdca.plan_prev }}</p></div>
+    {% endif %}
+    {% if (ctx.toy.pdca.show_result and ctx.toy.pdca.result) or ctx.meta.edit_enabled %}
+    <div class="pdca-result">
+      <h3>{{ ctx.meta.review_label }}の結果</h3>
+      <p data-narrative-id="toy_result" contenteditable="false">{{ ctx.toy.pdca.result }}</p>
+      {{ render_kpi_hints(ctx.toy) }}
+    </div>
+    {% endif %}
+    {{ render_actions(ctx.toy, 'toy') }}
+  </section>
+
+  <section id="ehon" class="biz-ehon">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>{{ ctx.ehon.card.label }}</h2>
+        <p class="sec-sub"><a href="https://livelead-rental.com/subsc-ehon-top">LP</a> · {{ ctx.meta.review_label }}実績</p>
+      </div>
+    </div>
+    <div class="chart-row"><div class="chart-cell">{{ charts.ehon_budget_actual | safe }}</div></div>
+    <table>
+      <thead><tr><th>指標（{{ ctx.meta.review_label }}）</th><th>予算</th><th>実績</th><th>前月比</th></tr></thead>
+      <tbody>
+        {% for mid, m in ctx.ehon.metrics.items() %}
+        <tr>
+          <td>{{ m.label }}</td>
+          <td>{{ fmt_num(m.budget, m.unit) }}</td>
+          <td class="{% if m.missing %}missing{% endif %}">{{ fmt_num(m.actual, m.unit) }}</td>
+          <td>{% if m.mom_change is not none %}{{ fmt_pct(m.mom_change) }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if ctx.ehon.ads %}
+    <div class="ads-block">
+      <h3>広告・費用対効果（{{ ctx.meta.review_label }}）</h3>
+      <div class="ads-grid">
+        <div><div class="lbl">広告費</div><div class="val">{{ fmt_num(ctx.ehon.ads.spend.actual, '円') }}</div></div>
+        <div><div class="lbl">新規</div><div class="val">{{ fmt_num(ctx.ehon.ads.new_signups.actual, '件') }}</div></div>
+        <div><div class="lbl">CPA</div><div class="val">{% if ctx.ehon.ads.cpa %}{{ fmt_num(ctx.ehon.ads.cpa, '円') }}{% else %}—{% endif %}</div></div>
+        <div><div class="lbl">ROAS</div><div class="val">{{ fmt_roas(ctx.ehon.ads.roas) }}</div></div>
+      </div>
+    </div>
+    {% endif %}
+    {% if ctx.ehon.pdca.show_plan_prev or ctx.meta.edit_enabled %}
+    <div class="pdca-compact"><h4>{{ ctx.meta.review_label }}に実施予定だったアクション</h4><p style="white-space: pre-line" data-narrative-id="ehon_plan_prev" contenteditable="false">{{ ctx.ehon.pdca.plan_prev }}</p></div>
+    {% endif %}
+    {% if (ctx.ehon.pdca.show_result and ctx.ehon.pdca.result) or ctx.meta.edit_enabled %}
+    <div class="pdca-result">
+      <h3>{{ ctx.meta.review_label }}の結果</h3>
+      <p data-narrative-id="ehon_result" contenteditable="false">{{ ctx.ehon.pdca.result }}</p>
+      {{ render_kpi_hints(ctx.ehon) }}
+    </div>
+    {% endif %}
+    {{ render_actions(ctx.ehon, 'ehon') }}
+  </section>
+
+  <section id="rental" class="biz-rental">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>{{ ctx.rental.card.label }}</h2>
+        <p class="sec-sub"><a href="https://livelead-rental.com/">LP</a> · {{ ctx.meta.review_label }}実績</p>
+      </div>
+    </div>
+    <div class="chart-row">
+      <div class="chart-cell">{{ charts.rental_budget_actual | safe }}</div>
+      <div class="chart-cell">{{ charts.rental_funnel | safe }}</div>
+    </div>
+    <table>
+      <thead><tr><th>指標（{{ ctx.meta.review_label }}）</th><th>予算</th><th>実績</th><th>前月比</th></tr></thead>
+      <tbody>
+        {% for mid, m in ctx.rental.metrics.items() %}
+        <tr>
+          <td>{{ m.label }}</td>
+          <td>{{ fmt_num(m.budget, m.unit) }}</td>
+          <td class="{% if m.missing %}missing{% endif %}">{{ fmt_num(m.actual, m.unit) }}</td>
+          <td>{% if m.mom_change is not none %}{{ fmt_pct(m.mom_change) }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if ctx.rental.ads %}
+    <div class="ads-block">
+      <h3>広告・費用対効果（{{ ctx.meta.review_label }}）</h3>
+      <div class="ads-grid">
+        <div><div class="lbl">広告費</div><div class="val">{{ fmt_num(ctx.rental.ads.spend.actual, '円') }}</div></div>
+        <div><div class="lbl">新規</div><div class="val">{{ fmt_num(ctx.rental.ads.new_signups.actual, '件') }}</div></div>
+        <div><div class="lbl">CPA</div><div class="val">{% if ctx.rental.ads.cpa %}{{ fmt_num(ctx.rental.ads.cpa, '円') }}{% else %}—{% endif %}</div></div>
+        <div><div class="lbl">ROAS</div><div class="val">{{ fmt_roas(ctx.rental.ads.roas) }}</div></div>
+      </div>
+    </div>
+    {% endif %}
+    {% if ctx.rental.pdca.show_plan_prev or ctx.meta.edit_enabled %}
+    <div class="pdca-compact"><h4>{{ ctx.meta.review_label }}に実施予定だったアクション</h4><p style="white-space: pre-line" data-narrative-id="rental_plan_prev" contenteditable="false">{{ ctx.rental.pdca.plan_prev }}</p></div>
+    {% endif %}
+    {% if (ctx.rental.pdca.show_result and ctx.rental.pdca.result) or ctx.meta.edit_enabled %}
+    <div class="pdca-result">
+      <h3>{{ ctx.meta.review_label }}の結果</h3>
+      <p data-narrative-id="rental_result" contenteditable="false">{{ ctx.rental.pdca.result }}</p>
+      {{ render_kpi_hints(ctx.rental) }}
+    </div>
+    {% endif %}
+    {{ render_actions(ctx.rental, 'rental') }}
+  </section>
+
+</div>
+
+<footer>LiveLead 月次報告 · {{ ctx.meta.title }} · noindex</footer>
+
+{% if ctx.meta.edit_enabled %}
+<script>
+(function () {
+  var meta = {
+    action_month: {{ ctx.meta.action_month | tojson }},
+    review_month: {{ ctx.meta.review_month | tojson }},
+    title: {{ ctx.meta.title | tojson }}
+  };
+  var btnToggle = document.getElementById('btn-toggle-edit');
+  var btnSave = document.getElementById('btn-save-json');
+  if (!btnToggle || !btnSave) return;
+
+  function setEditMode(on) {
+    document.body.classList.toggle('edit-mode', on);
+    document.querySelectorAll('[data-narrative-id]').forEach(function (el) {
+      el.contentEditable = on ? 'true' : 'false';
+    });
+    btnToggle.textContent = on ? '閲覧モード' : '編集モード';
+    btnSave.hidden = !on;
+  }
+
+  btnToggle.addEventListener('click', function () {
+    setEditMode(!document.body.classList.contains('edit-mode'));
+  });
+
+  btnSave.addEventListener('click', function () {
+    var fields = {};
+    document.querySelectorAll('[data-narrative-id]').forEach(function (el) {
+      fields[el.getAttribute('data-narrative-id')] = el.innerText.trim();
+    });
+    var payload = {
+      action_month: meta.action_month,
+      review_month: meta.review_month,
+      title: meta.title,
+      saved_at: new Date().toISOString(),
+      fields: fields
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'narrative-edits.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    alert('narrative-edits.json を保存しました。\nLiveLead-Report\\reports\\' + meta.action_month + '\\ に置いて 5-save.bat を実行してください。');
+  });
+})();
+</script>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 所見 AI 下書き（v1.3）
+# OPENAI_API_KEY を設定し --llm で LLM 下書き（未設定時はルールベース）
+
+mode: rule  # rule | llm
+llm_model: gpt-4o-mini
+only_empty: true

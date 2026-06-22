@@ -1,0 +1,23 @@
+# 13期 KGI・会計期（設計 v1.1）
+fiscal_period:
+  name: "13期"
+  start: "2026-04-01"
+  end: "2027-03-31"
+
+# 事業別年度目標（3事業別表示・按分確定）
+annual_targets:
+  toy:
+    label: "おもちゃのサブスク"
+    active_members: 400
+    churn_rate_pct: 3.0
+  ehon:
+    label: "えほんのサブスク"
+    active_members: 400
+    churn_rate_pct: 3.0
+  rental:
+    label: "First Baby Rental"
+    active_users: 1200
+
+# 参考: サブスク合計（画面には出さない・注記用）
+notes:
+  subsc_combined_internal: 800

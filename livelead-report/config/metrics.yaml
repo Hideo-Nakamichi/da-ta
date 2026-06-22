@@ -1,0 +1,165 @@
+# 指標レジストリ（metric_id が Python / HTML のキー）
+# section: summary | toy | ehon | rental
+# required: v1 で空欄ならエラー
+
+metrics:
+  # --- おもちゃ ---
+  - id: TOY_ACTIVE
+    label: "アクティブ会員数（月末）"
+    section: toy
+    unit: 人
+    required: true
+    has_budget: true
+    has_annual_target: true
+  - id: TOY_NEW
+    label: "新規申込"
+    section: toy
+    unit: 件
+    required: true
+    has_budget: true
+  - id: TOY_CHURN
+    label: "解約"
+    section: toy
+    unit: 件
+    required: true
+    has_budget: true
+  - id: TOY_CHURN_RATE
+    label: "解約率"
+    section: toy
+    unit: "%"
+    required: true
+    input_type: percent
+  - id: TOY_MRR
+    label: "MRR（税込）"
+    section: toy
+    unit: 円
+    required: true
+    has_budget: true
+  - id: TOY_AD_SPEND
+    label: "広告費"
+    section: toy
+    unit: 円
+    required: false
+    has_budget: true
+
+  # --- 絵本 ---
+  - id: EHON_ACTIVE
+    label: "アクティブ会員数（月末）"
+    section: ehon
+    unit: 人
+    required: true
+    has_budget: true
+    has_annual_target: true
+  - id: EHON_NEW
+    label: "新規申込"
+    section: ehon
+    unit: 件
+    required: true
+    has_budget: true
+  - id: EHON_CHURN
+    label: "解約"
+    section: ehon
+    unit: 件
+    required: true
+    has_budget: true
+  - id: EHON_CHURN_RATE
+    label: "解約率"
+    section: ehon
+    unit: "%"
+    required: true
+    input_type: percent
+  - id: EHON_MRR
+    label: "MRR（税込）"
+    section: ehon
+    unit: 円
+    required: true
+    has_budget: true
+  - id: EHON_AD_SPEND
+    label: "広告費"
+    section: ehon
+    unit: 円
+    required: false
+    has_budget: true
+
+  # --- レンタル ---
+  - id: FBR_ACTIVE
+    label: "利用者数（累計アクティブ）"
+    section: rental
+    unit: 人
+    required: true
+    has_budget: true
+    has_annual_target: true
+  - id: FBR_NEW
+    label: "新規レンタル成約"
+    section: rental
+    unit: 件
+    required: true
+    has_budget: true
+  - id: FBR_REV
+    label: "月次売上（税込）"
+    section: rental
+    unit: 円
+    required: true
+    has_budget: true
+  - id: FBR_END
+    label: "返却・終了"
+    section: rental
+    unit: 件
+    required: false
+  - id: FBR_AD_SPEND
+    label: "広告費"
+    section: rental
+    unit: 円
+    required: false
+  - id: FBR_GA4_SESSIONS
+    label: "GA4セッション"
+    section: rental
+    unit: 回
+    required: false
+  - id: FBR_GA4_CV
+    label: "GA4コンバージョン"
+    section: rental
+    unit: 件
+    required: false
+
+narrative_fields:
+  - id: summary_oneline
+    label: "総括_今月のひとこと"
+    section: summary
+    max_chars: 200
+  - id: summary_good
+    label: "総括_良かった点"
+    section: summary
+  - id: summary_issues
+    label: "総括_課題"
+    section: summary
+  - id: toy_plan_prev
+    label: "おもちゃ_前月アクション（任意・自動引用可）"
+    section: toy
+  - id: toy_result
+    label: "おもちゃ_振り返り月の結果"
+    section: toy
+  - id: toy_action
+    label: "おもちゃ_アクション月のプラン"
+    section: toy
+  - id: ehon_plan_prev
+    label: "絵本_前月アクション（任意・自動引用可）"
+    section: ehon
+  - id: ehon_result
+    label: "絵本_振り返り月の結果"
+    section: ehon
+  - id: ehon_action
+    label: "絵本_アクション月のプラン"
+    section: ehon
+  - id: rental_plan_prev
+    label: "レンタル_前月アクション（任意・自動引用可）"
+    section: rental
+  - id: rental_result
+    label: "レンタル_振り返り月の結果"
+    section: rental
+  - id: rental_action
+    label: "レンタル_アクション月のプラン"
+    section: rental
+  - id: priorities_top3
+    label: "全社_最優先3つ"
+    section: summary

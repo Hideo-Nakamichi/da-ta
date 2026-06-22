@@ -2,3 +2,12 @@
 node_modules/
 .env
 *.log
+
+# 図解 HTML・surge デプロイ成果物（ローカル生成物はコミットしない）
+output/
+livelead-report/dist/
+livelead-report/.venv/
+livelead-report/.env
+livelead-report/.pytest_cache/
+livelead-report/**/__pycache__/
+livelead-report/**/*.egg-info/

@@ -1,0 +1,54 @@
+# LiveLead 月次報告書専用トンマナ（v1）
+# 参考: Starbucks型（白基調・緑アクセント）を報告書向けにコンパクト化
+# フォント: Noto Sans JP / Noto Sans
+
+name: LiveLead Monthly Report
+
+font:
+  family: '"Noto Sans JP", "Noto Sans", sans-serif'
+  google_url: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700&display=swap"
+
+colors:
+  bg: "#F7F6F3"
+  surface: "#FFFFFF"
+  text: "#1E3932"
+  text-muted: "#5C6B64"
+  border: "#E8E4DF"
+  accent: "#00704A"
+  accent-soft: "#E8F5F0"
+  chart-budget: "#E8E4DF"
+  table-head: "#F7F6F3"
+  negative: "#C45C4A"
+  warn-bg: "#FEF9E7"
+  warn-border: "#D4A017"
+  link: "#00704A"
+
+business:
+  toy:
+    label: "おもちゃのサブスク"
+    color: "#D4783A"
+    soft: "#FBF0E8"
+  ehon:
+    label: "えほんのサブスク"
+    color: "#2D6A4F"
+    soft: "#E8F5F0"
+  rental:
+    label: "First Baby Rental"
+    color: "#1E3932"
+    soft: "#E8EBEA"
+
+spacing:
+  hero-y: "1rem"
+  hero-x: "1rem"
+  nav-y: "0.5rem"
+  nav-x: "0.75rem"
+  container: "0.75rem"
+  section: "1rem"
+  section-gap: "0.625rem"
+  card-gap: "0.5rem"
+  chart-gap: "0.75rem"
+
+layout:
+  max-width: "56rem"
+  line-height: "1.55"
+  radius: "8px"
